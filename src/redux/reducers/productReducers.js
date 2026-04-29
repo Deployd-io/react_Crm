@@ -1,6 +1,8 @@
 import * as actionTypes from "../constants/productConstants";
+const logger = console;
 
 export const getProductsReducer = (state = { products: [] }, action) => {
+logger.debug(`>>> Entering getProductsReducer(state=${state},action=${action})`);
   switch (action.type) {
     case actionTypes.GET_PRODUCTS_REQUEST:
       return {
@@ -18,11 +20,13 @@ export const getProductsReducer = (state = { products: [] }, action) => {
         error: action.payload,
       };
     default:
+	logger.debug(`<<< Exiting getProductsReducer(state=${state},action=${action})`);
       return state;
   }
 };
 
 export const getProductDetailsReducer = (state = { product: {} }, action) => {
+logger.debug(`>>> Entering getProductDetailsReducer(state=${state},action=${action})`);
   switch (action.type) {
     case actionTypes.GET_PRODUCT_DETAILS_REQUEST:
       return {
@@ -43,6 +47,7 @@ export const getProductDetailsReducer = (state = { product: {} }, action) => {
         product: {},
       };
     default:
+	logger.debug(`<<< Exiting getProductDetailsReducer(state=${state},action=${action})`);
       return state;
   }
 };

@@ -1,10 +1,12 @@
 import React, {useCallback, useEffect, useState} from 'react'
+const logger = console;
 import {useSelector} from 'react-redux'
 import {useHistory} from 'react-router'
 import {Api} from '../Api'
 import {logout} from '../localstorage'
 
 function useLogin() {
+logger.debug('>>> Entering useLogin()');
   const [loginInfo, setLoginInfo] = useState({
     loading: true,
     isLogin: false,
@@ -24,6 +26,8 @@ function useLogin() {
     checkLogin()
   }, [checkLogin])
   return {loginInfo}
+logger.debug(`useLogin(): checkLogin → ${checkLogin}`);
+logger.debug('<<< Exiting useLogin()');
 }
 
 export default useLogin

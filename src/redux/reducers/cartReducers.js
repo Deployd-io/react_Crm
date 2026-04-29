@@ -1,16 +1,19 @@
 import * as actionTypes from '../constants/cartConstants'
+const logger = console;
 
 const CART_INITIAL_STATE = {
   cartItems: [],
 }
 
 export const cartReducer = (state = CART_INITIAL_STATE, action) => {
+logger.debug(`>>> Entering cartReducer(state=${state},action=${action})`);
   switch (action.type) {
     case actionTypes.ADD_TO_CART:
       const item = action.payload
 
       const existItem = state.cartItems.find(x => x.product === item.product)
 
+	logger.debug(`cartReducer(state=${state},action=${action}): existItem → ${existItem}`);
       if (existItem) {
         return {
           ...state,
@@ -36,4 +39,5 @@ export const cartReducer = (state = CART_INITIAL_STATE, action) => {
     default:
       return state
   }
+logger.debug(`<<< Exiting cartReducer(state=${state},action=${action})`);
 }

@@ -3,13 +3,17 @@ import {Link, useHistory} from 'react-router-dom'
 import {Api} from '../../utils/Api'
 import {setToken} from '../../utils/localstorage'
 import './signIn.css'
+const logger = console;
 function Index() {
+logger.debug('>>> Entering Index()');
   const {replace, push} = useHistory()
   const [email, setEmail] = useState()
   const [password, setPassword] = useState()
   const [loading, setLoading] = useState(false)
 
+logger.debug(`Index: email → ${email}`);
   const _handleSubmit = useCallback(async () => {
+	logger.debug(`Index: _handleSubmit → ${_handleSubmit}`);
     // callback
     if (email.length > 2 && password.length > 2) {
       setLoading(true)
@@ -31,6 +35,8 @@ function Index() {
   }, [email, password, replace])
 
   if (loading) return <h1>Loading.....</h1>
+logger.debug(`Index(): type → ${type}`);
+logger.debug('<<< Exiting Index()');
   return (
     <div className="signinscreen">
       <div className="container">
