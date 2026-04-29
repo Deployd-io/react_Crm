@@ -13,19 +13,23 @@ import ProductScreen from './screens/ProductScreen'
 import CartScreen from './screens/CartScreen'
 import SignUp from './screens/SignUp'
 import SignIn from './screens/SignIn'
+const logger = console;
 import {useDispatch} from 'react-redux'
 import {fetchCart} from './redux/actions/cartActions'
 import {setUserDeatils} from './redux/actions/userAction'
 
 function App() {
+logger.debug('>>> Entering App()');
   const [sideToggle, setSideToggle] = useState(false)
   // fetchCart
   const dispatch = useDispatch()
   useEffect(() => {
+logger.debug(`App: sideToggle → ${sideToggle}`);
     dispatch(fetchCart())
     dispatch(setUserDeatils())
   }, [dispatch])
 
+logger.debug('<<< Exiting App()');
   return (
     <Router>
       <Navbar click={() => setSideToggle(true)} />

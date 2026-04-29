@@ -1,7 +1,9 @@
 import {Api} from '../../utils/Api'
 import * as actionTypes from '../constants/userContants'
+const logger = console;
 
 export const setUserDeatils = () => async dispatch => {
+logger.debug('>>> Entering setUserDeatils()');
   const {statusCode, data} = await Api.getRequest(`/api/user/me`)
   // console.log({statusCode, data})
   if (statusCode === 400 || statusCode === 500) {
@@ -21,6 +23,7 @@ export const setUserDeatils = () => async dispatch => {
 }
 
 export const setInitialState = () => async dispatch => {
+logger.debug('>>> Entering setInitialState()');
   dispatch({
     type: actionTypes.SET_INITIAL_STATE,
   })

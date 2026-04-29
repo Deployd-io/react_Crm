@@ -1,12 +1,15 @@
 import * as actionTypes from '../constants/cartConstants'
 import axios from 'axios'
+const logger = console;
 import {Api} from '../../utils/Api'
 import {convertToCartData} from '../../utils/utils.function'
 
 export const addToCart = (id, qty) => async dispatch => {
+logger.debug(`>>> Entering addToCart(id=${id},qty=${qty})`);
   const {data} = await Api.getRequest(`/api/products/${id}`)
   const product = JSON.parse(data)
   // console.log(product)
+logger.debug(`addToCart(id=${id},qty=${qty}): product → ${product}`);
   dispatch({
     type: actionTypes.ADD_TO_CART,
     payload: {
@@ -33,6 +36,7 @@ export const removeFromCart =
   }
 
 export const fetchCart = () => async dispatch => {
+logger.debug('>>> Entering fetchCart()');
   try {
     const {data: strigifyData} = await Api.getRequest(`/api/cart/`)
     // console.log({strigifyData})

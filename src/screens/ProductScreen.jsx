@@ -1,4 +1,5 @@
 import './ProductScreen.css'
+const logger = console;
 import {useState, useEffect} from 'react'
 import {useSelector, useDispatch} from 'react-redux'
 
@@ -7,12 +8,16 @@ import {getProductDetails} from '../redux/actions/productActions'
 import {addToCart} from '../redux/actions/cartActions'
 
 const ProductScreen = ({match, history}) => {
+logger.debug(`>>> Entering ProductScreen(match=${match},history=${history})`);
   const [qty, setQty] = useState(1)
   const user = useSelector(state => state.user)
   const dispatch = useDispatch()
 
+logger.debug(`ProductScreen: qty → ${qty}`);
+logger.debug(`ProductScreen(match=${match},history=${history}): user.id → ${user?.id}`);
   const productDetails = useSelector(state => state.getProductDetails)
   const {loading, error, product} = productDetails
+logger.debug(`ProductScreen(match=${match},history=${history}): productDetails.length → ${productDetails?.length}`);
 
   useEffect(() => {
     if (product && match.params.id !== product._id) {
@@ -21,6 +26,7 @@ const ProductScreen = ({match, history}) => {
   }, [dispatch, match, product])
 
   const addToCartHandler = () => {
+	logger.debug('>>> Entering addToCartHandler()');
     if (user.userInfo.isLogin) {
       dispatch(addToCart(product._id, qty))
       history.push(`/cart`)
@@ -28,8 +34,10 @@ const ProductScreen = ({match, history}) => {
     } else {
       alert('You need to first login.')
     }
+	logger.debug('<<< Exiting addToCartHandler()');
   }
 
+logger.debug(`<<< Exiting ProductScreen(match=${match},history=${history})`);
   return (
     <div className="productscreen">
       {loading ? (

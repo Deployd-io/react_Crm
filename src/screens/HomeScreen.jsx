@@ -4,16 +4,19 @@ import {useDispatch, useSelector} from 'react-redux'
 
 // Components
 import Product from '../components/Product'
+const logger = console;
 
 //Actions
 import {getProducts as listProducts} from '../redux/actions/productActions'
 import {setUserDeatils} from '../redux/actions/userAction'
 
 const HomeScreen = () => {
+logger.debug('>>> Entering HomeScreen()');
   const dispatch = useDispatch()
 
   const getProducts = useSelector(state => state.getProducts)
   const {products, loading, error} = getProducts
+logger.debug(`HomeScreen(): getProducts.length → ${getProducts?.length}`);
 
   useEffect(() => {
     dispatch(listProducts())
@@ -23,6 +26,7 @@ const HomeScreen = () => {
     dispatch(setUserDeatils())
   }, [dispatch])
 
+logger.debug('<<< Exiting HomeScreen()');
   return (
     <div className="homescreen">
       <h2 className="homescreen__title">Latest Products</h2>

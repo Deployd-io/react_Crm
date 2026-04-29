@@ -2,15 +2,19 @@ import React, {useCallback, useState} from 'react'
 import {Link, useHistory} from 'react-router-dom'
 import {Api} from '../../utils/Api'
 import './signup.css'
+const logger = console;
 
 function Index() {
+logger.debug('>>> Entering Index()');
   const {replace, push} = useHistory()
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
 
+logger.debug(`Index: fullName → ${fullName}`);
   const _handleSubmit = useCallback(async () => {
+	logger.debug(`Index: _handleSubmit → ${_handleSubmit}`);
     if (fullName.length > 2 && email.length > 2 && password.length > 2) {
       setLoading(true)
       const {statusCode, data} = await Api.postRequest('/api/user/signup', {
@@ -28,6 +32,8 @@ function Index() {
     }
   }, [email, fullName, password, replace])
   if (loading) return <h1>Loading...</h1>
+logger.debug(`Index(): type → ${type}`);
+logger.debug('<<< Exiting Index()');
   return (
     <div className="signupscreen">
       <div className="container">

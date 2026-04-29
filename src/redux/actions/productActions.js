@@ -1,8 +1,10 @@
 import * as actionTypes from '../constants/productConstants'
 import axios from 'axios'
+const logger = console;
 import {Api} from '../../utils/Api'
 
 export const getProducts = () => async dispatch => {
+logger.debug('>>> Entering getProducts()');
   try {
     dispatch({type: actionTypes.GET_PRODUCTS_REQUEST})
 
@@ -47,5 +49,6 @@ export const getProductDetails = id => async dispatch => {
 }
 
 export const removeProductDetails = () => dispatch => {
+logger.debug('>>> Entering removeProductDetails()');
   dispatch({type: actionTypes.GET_PRODUCT_DETAILS_RESET})
 }
